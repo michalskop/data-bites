@@ -41,6 +41,18 @@ Hosting: GitHub Pages, `main`, repository root.
   * [volby2026.datatimes.cz](https://volby2026.datatimes.cz/) — Predikce vs. sčítání (zastupitelstva a 1. kolo Senátu)
   * [volby2026-2.datatimes.cz](https://volby2026-2.datatimes.cz/) — Predikce výsledků 2. kola Senátu
 
+### Election dashboard snapshots
+
+`2026-israel-live/`, `2026-serbia-live/` and `2026-brazil-live-r2/` contain
+the dashboard source and captured JSON feeds linked from the catalog. Track
+the complete directories, including `api/`, Israel's `datasets/` and
+`view-data.js`; GitHub Pages only publishes files committed to `main`.
+These are static snapshots from October/November 2026. GitHub Pages does not
+run the original collectors or model jobs. Browser polling alone does not
+refresh their source data. Check the displayed timestamps and freshness
+warnings before interpreting results; Israel's archived and synthetic datasets
+remain available separately from the expired operational snapshot.
+
 ---
 
 ## 🚀 Lokální spuštění
