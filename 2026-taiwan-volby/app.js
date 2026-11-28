@@ -323,7 +323,7 @@ async function load() {
     const stale = Math.round((Date.now() - Date.parse(D.at)) / 1000);
     lights();
     $("#alerts").innerHTML = (D.test ? '<div class="alert bad">TEST: the vote counts on this page are invented. Not results.</div>' : "")
-      + (stale > 120 && !D.test ? '<div class="alert bad">The page data has not updated for ' + ago(stale) + "</div>" : "")
+      + (!STATIC && stale > 120 && !D.test ? '<div class="alert bad">The page data has not updated for ' + ago(stale) + "</div>" : "")
       + (D.errors.length ? `<div class="alert">${D.errors.map(esc).join("<br>")}</div>` : "");
   } catch (e) { $("#alerts").innerHTML = `<div class="alert bad">${esc(e.message)}</div>`; }
 }
@@ -344,7 +344,11 @@ let HEALTH = null, HEALTH_AT = 0, HEALTH_BAD = 0;
 const mmss = s => s < 60 ? `${s} s` : s < 3600 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : `${Math.floor(s / 3600)} h ${Math.floor(s / 60) % 60} min`;
 function lights() {
   const box = $("#status");
-  if (STATIC) { box.innerHTML = `<span class="light"><i class="dot off"></i>Final snapshot, 28 Nov 2026 17:00 CET (unofficial)</span>`; return; }
+  if (STATIC) {
+    const stamp = D ? new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "medium", timeZone: "Europe/Prague" }).format(new Date(D.at)) + " CET" : "loading snapshot…";
+    box.innerHTML = `<span class="light"><i class="dot off"></i>Final snapshot, ${esc(stamp)} (unofficial)</span>`;
+    return;
+  }
   if (D && D.test) { box.innerHTML = `<span class="light"><i class="dot off"></i>${esc(D.label || "test data")}</span>`; return; }
   const lost = HEALTH_AT && Date.now() - HEALTH_AT > 20000 || HEALTH_BAD > 3;
   box.innerHTML = LIGHTS.map(([key, label, limit]) => {

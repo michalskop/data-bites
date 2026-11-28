@@ -53,6 +53,14 @@ refresh their source data. Check the displayed timestamps and freshness
 warnings before interpreting results; Israel's archived and synthetic datasets
 remain available separately from the expired operational snapshot.
 
+`2026-taiwan-volby/` contains the final dashboard snapshot of the 28 November
+2026 local elections, captured at 17:02:40 UTC (18:02:40 CET). All 22 races
+report 100% of stations. This English-language archive includes counting
+history, model estimates and prediction-market comparisons; results remain
+unofficial pending CEC certification. It does not poll live feeds or show
+data-age alerts for the frozen snapshot. The displayed snapshot time comes
+from `api/overview.json`.
+
 ---
 
 ## 🚀 Lokální spuštění
