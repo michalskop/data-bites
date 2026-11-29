@@ -320,10 +320,8 @@ async function load() {
     if (/^\d{5}$/.test(at)) RACE = await get(`race/${at}.json`);
     if (MKEY(at)) MARKET = await get(`market/${MKEY(at)}.json`);
     render();
-    const stale = Math.round((Date.now() - Date.parse(D.at)) / 1000);
     lights();
     $("#alerts").innerHTML = (D.test ? '<div class="alert bad">TEST: the vote counts on this page are invented. Not results.</div>' : "")
-      + (!STATIC && stale > 120 && !D.test ? '<div class="alert bad">The page data has not updated for ' + ago(stale) + "</div>" : "")
       + (D.errors.length ? `<div class="alert">${D.errors.map(esc).join("<br>")}</div>` : "");
   } catch (e) { $("#alerts").innerHTML = `<div class="alert bad">${esc(e.message)}</div>`; }
 }
