@@ -2478,5 +2478,45 @@
     "content_type": "application/zip",
     "verified_at_edge": true,
     "original_source": "2026-scitani-hlasu-2025/pipeline/out/renderer-assets.zip (build_basemap.py)"
+  },
+  {
+    "status": "success",
+    "url": "https://media.datatimes.org/databites-dtcz/2026-polovina-ceska/polovina-ceska-let-1080-v1.mp4",
+    "key": "databites-dtcz/2026-polovina-ceska/polovina-ceska-let-1080-v1.mp4",
+    "sha256": "2d27614f63e3272e79bd066252ffc76a48d25a4a48f45cc46224345d4dcb911e",
+    "bytes": 72449341,
+    "content_type": "video/mp4",
+    "verified_at_edge": true,
+    "original_source": "maps3d out/cz_surroundings_400m/20261210_datatimes_newsprint_anim.mp4 (faststart remux)"
+  },
+  {
+    "status": "success",
+    "url": "https://media.datatimes.org/databites-dtcz/2026-polovina-ceska/poster-prehled-v1.png",
+    "key": "databites-dtcz/2026-polovina-ceska/poster-prehled-v1.png",
+    "sha256": "b1c7c3690ede3215761bb0a637efd9d9fd07bab966b4997eac2a46f71f23223d",
+    "bytes": 1445397,
+    "content_type": "image/png",
+    "verified_at_edge": true,
+    "original_source": "maps3d anim frame 1"
+  },
+  {
+    "status": "success",
+    "url": "https://media.datatimes.org/databites-dtcz/2026-polovina-ceska/thumb-praha-v1.webp",
+    "key": "databites-dtcz/2026-polovina-ceska/thumb-praha-v1.webp",
+    "sha256": "d40bafe36865c75733e983cf392bba9bb3153813b78373c283a6ddb00606a0c2",
+    "bytes": 262708,
+    "content_type": "image/webp",
+    "verified_at_edge": true,
+    "original_source": "maps3d anim frame 275"
+  },
+  {
+    "status": "success",
+    "url": "https://media.datatimes.org/databites-dtcz/2026-polovina-ceska/og-image-v1.jpg",
+    "key": "databites-dtcz/2026-polovina-ceska/og-image-v1.jpg",
+    "sha256": "d73939e4c89cffec06c007159bfbe8ce8c9520e0d435070366d8b5988edcfd81",
+    "bytes": 260826,
+    "content_type": "image/jpeg",
+    "verified_at_edge": true,
+    "original_source": "maps3d anim frame 275"
   }
 ]

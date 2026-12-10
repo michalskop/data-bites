@@ -11,6 +11,7 @@ Hosting: GitHub Pages, `main`, repository root.
 
 ## 📁 Struktura repozitáře
 
+* `2026-polovina-ceska/` — square 32 s flight over a 3D population map of Czechia and its neighbours (Kontur Population 2026, H3 r8): half of the population lives on 3.45 % of the area. Rendered with maps3d (`~/dev/ms/maps3d`, `maps/cz_surroundings_400m.yaml`); video and images on the DataTimes CDN.
 * `2026-jak-rikame-ulici/` — interactive street-name hexagon atlas of six regions (DACH, Spain, UK + Ireland, Latin America, Arabic world, US + Canada) with Czech/English/German UI and high-resolution PNG downloads. See [notes](2026-jak-rikame-ulici/README.md).
 * `2026-gasse-strasse/` — street-name hexagon atlas of German-speaking Europe, with Czech, English and German interfaces and PNG export. See [source and import notes](2026-gasse-strasse/README.md).
 * `2026-krajina-v-nazvech/` — interactive place-name endings atlas in Czech, German and English. See [source and publication notes](2026-krajina-v-nazvech/README.md).
