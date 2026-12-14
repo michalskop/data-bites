@@ -2518,5 +2518,135 @@
     "content_type": "image/jpeg",
     "verified_at_edge": true,
     "original_source": "maps3d anim frame 275"
+  },
+  {
+    "status": "success",
+    "url": "https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/starnouci-cesko-vekove-skupiny-1080-v1.mp4",
+    "key": "databites-dtcz/2026-starnouci-cesko/starnouci-cesko-vekove-skupiny-1080-v1.mp4",
+    "sha256": "ab4d2e6bd5111b4b3c728c5f949f16325291e514b2219bda658e255e056a01af",
+    "bytes": 2105223,
+    "content_type": "video/mp4",
+    "verified_at_edge": true,
+    "original_source": "population/pulsing render.py video --legend age (newsprint)"
+  },
+  {
+    "status": "success",
+    "url": "https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/starnouci-cesko-zavisli-1080-v1.mp4",
+    "key": "databites-dtcz/2026-starnouci-cesko/starnouci-cesko-zavisli-1080-v1.mp4",
+    "sha256": "45a1bb15a106461a401e2eb87906fe3de5e40968e43e5ccd93d5427f5a7d97ba",
+    "bytes": 1999249,
+    "content_type": "video/mp4",
+    "verified_at_edge": true,
+    "original_source": "population/pulsing render.py video --legend dependency (newsprint)"
+  },
+  {
+    "status": "success",
+    "url": "https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/poster-vekove-skupiny-v1.png",
+    "key": "databites-dtcz/2026-starnouci-cesko/poster-vekove-skupiny-v1.png",
+    "sha256": "206f26146059b9f20db5677881e20c84720d813758803a9e0e356bde1400234b",
+    "bytes": 603605,
+    "content_type": "image/png",
+    "verified_at_edge": true,
+    "original_source": "last frame of the age-group video"
+  },
+  {
+    "status": "success",
+    "url": "https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/poster-zavisli-v1.png",
+    "key": "databites-dtcz/2026-starnouci-cesko/poster-zavisli-v1.png",
+    "sha256": "6f69a0b92bcdf70b63e21c7ed5f475f93c10e1b104f902b0e5c00a29e56506af",
+    "bytes": 600721,
+    "content_type": "image/png",
+    "verified_at_edge": true,
+    "original_source": "last frame of the dependency video"
+  },
+  {
+    "status": "success",
+    "url": "https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/thumb-mapa-2100-v1.webp",
+    "key": "databites-dtcz/2026-starnouci-cesko/thumb-mapa-2100-v1.webp",
+    "sha256": "4bc6fee32d6829c5b4dc35fbb7eebbe01552104d634bc3980be134213948b313",
+    "bytes": 106528,
+    "content_type": "image/webp",
+    "verified_at_edge": true,
+    "original_source": "crop of the age-group video's last frame"
+  },
+  {
+    "status": "success",
+    "url": "https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/fonts/ibm-plex-sans-latin-400-normal-v1.woff2",
+    "key": "databites-dtcz/2026-starnouci-cesko/fonts/ibm-plex-sans-latin-400-normal-v1.woff2",
+    "sha256": "3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e",
+    "bytes": 22588,
+    "content_type": "font/woff2",
+    "verified_at_edge": true,
+    "original_source": "IBM Plex Sans (SIL OFL), @fontsource"
+  },
+  {
+    "status": "success",
+    "url": "https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/fonts/ibm-plex-sans-latin-ext-400-normal-v1.woff2",
+    "key": "databites-dtcz/2026-starnouci-cesko/fonts/ibm-plex-sans-latin-ext-400-normal-v1.woff2",
+    "sha256": "c93d2a12aaa280f68b9ab7b726ff8dfedda67c99ef9abed047c1847a1cc6d583",
+    "bytes": 15980,
+    "content_type": "font/woff2",
+    "verified_at_edge": true,
+    "original_source": "IBM Plex Sans (SIL OFL), @fontsource"
+  },
+  {
+    "status": "success",
+    "url": "https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/fonts/ibm-plex-sans-latin-600-normal-v1.woff2",
+    "key": "databites-dtcz/2026-starnouci-cesko/fonts/ibm-plex-sans-latin-600-normal-v1.woff2",
+    "sha256": "8960851d691c054ed38e259bdcf1a6190d157b4203ed5bb32c632a863fb8ec2f",
+    "bytes": 24252,
+    "content_type": "font/woff2",
+    "verified_at_edge": true,
+    "original_source": "IBM Plex Sans (SIL OFL), @fontsource"
+  },
+  {
+    "status": "success",
+    "url": "https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/fonts/ibm-plex-sans-latin-ext-600-normal-v1.woff2",
+    "key": "databites-dtcz/2026-starnouci-cesko/fonts/ibm-plex-sans-latin-ext-600-normal-v1.woff2",
+    "sha256": "b25dfd4f979e442ae1e25cd0894463434cf01ba21ac1a35d39f4a82bd4cc060e",
+    "bytes": 16448,
+    "content_type": "font/woff2",
+    "verified_at_edge": true,
+    "original_source": "IBM Plex Sans (SIL OFL), @fontsource"
+  },
+  {
+    "status": "success",
+    "url": "https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/fonts/ibm-plex-sans-latin-700-normal-v1.woff2",
+    "key": "databites-dtcz/2026-starnouci-cesko/fonts/ibm-plex-sans-latin-700-normal-v1.woff2",
+    "sha256": "42e7b0c143c19df9d99fd896e76b48f846edf0902d200bc29796b34d12c33aa7",
+    "bytes": 22832,
+    "content_type": "font/woff2",
+    "verified_at_edge": true,
+    "original_source": "IBM Plex Sans (SIL OFL), @fontsource"
+  },
+  {
+    "status": "success",
+    "url": "https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/fonts/ibm-plex-sans-latin-ext-700-normal-v1.woff2",
+    "key": "databites-dtcz/2026-starnouci-cesko/fonts/ibm-plex-sans-latin-ext-700-normal-v1.woff2",
+    "sha256": "92f0392bd74fa3955bfa92f6ec747e7246d3567b6f46b32ddbaf271104836ab8",
+    "bytes": 16188,
+    "content_type": "font/woff2",
+    "verified_at_edge": true,
+    "original_source": "IBM Plex Sans (SIL OFL), @fontsource"
+  },
+  {
+    "status": "success",
+    "url": "https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/fonts/roboto-slab-variable-v1.ttf",
+    "key": "databites-dtcz/2026-starnouci-cesko/fonts/roboto-slab-variable-v1.ttf",
+    "sha256": "0508d3772a3653988eb4918c08516658dc9222f2df10a826f8480c2c21d51cfe",
+    "bytes": 247384,
+    "content_type": "font/ttf",
+    "verified_at_edge": true,
+    "original_source": "Roboto Slab variable (SIL OFL / Apache), Google Fonts"
+  },
+  {
+    "status": "success",
+    "url": "https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/og-image-v1.jpg",
+    "key": "databites-dtcz/2026-starnouci-cesko/og-image-v1.jpg",
+    "sha256": "7eec2cbd9ed7fbe261b89b2d2b7c86d66baf30a02d9936251d5ca4bfdf005de3",
+    "bytes": 143037,
+    "content_type": "image/jpeg",
+    "verified_at_edge": true,
+    "original_source": "last frame of the age-group video + title (PIL), og-image format"
   }
 ]

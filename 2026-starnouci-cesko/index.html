@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stárnoucí Česko – málo dětí, hodně seniorů | Data Bites</title>
+  <link rel="icon" href="https://media.datatimes.org/databites-dtcz/site/favicon-bites-2026-11-v1.ico" type="image/x-icon" sizes="16x16 32x32 48x48 64x64">
+  <link rel="icon" href="https://media.datatimes.org/databites-dtcz/site/favicon-bites-2026-11-v1.svg" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="https://media.datatimes.org/databites-dtcz/site/apple-touch-icon-bites-2026-11-v1.png" sizes="180x180">
+  <meta name="description" content="Mapa Česka, která roste a zmenšuje se s počtem obyvatel od sčítání 1869 po projekci ČSÚ do roku 2100. Barvy šestiúhelníků ukazují věk: dětí ubývá, seniorů přibývá.">
+  <link rel="canonical" href="https://databites.datatimes.cz/2026-starnouci-cesko/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:site_name" content="Data Bites · DataTimes">
+  <meta property="og:title" content="Stárnoucí Česko – málo dětí, hodně seniorů">
+  <meta property="og:description" content="Mapa Česka podle počtu obyvatel 1869–2100. Jeden šestiúhelník = 10 000 lidí, barva = věk.">
+  <meta property="og:url" content="https://databites.datatimes.cz/2026-starnouci-cesko/">
+  <meta property="og:image" content="https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/og-image-v1.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Mapa Česka ze šestiúhelníků v roce 2100: karmínoví senioři, tyrkysoví dospělí a oranžové děti.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stárnoucí Česko – málo dětí, hodně seniorů">
+  <meta name="twitter:description" content="Mapa Česka podle počtu obyvatel 1869–2100, barva = věk.">
+  <meta name="twitter:image" content="https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/og-image-v1.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --brand: #de1743; --ink: #101432; --muted: #6267a3; --paper: #faf9f5;
+      --surface: #fff; --wash: #f0efe8; --border: #e3e1d8;
+      --sans: "Work Sans", system-ui, sans-serif; --serif: "Roboto Slab", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--brand); outline-offset: 5px; }
+    .site-header { background: var(--surface); border-bottom: 1px solid var(--border); }
+    .header-inner, .container, .site-footer > div { max-width: 1200px; margin: auto; padding-inline: 32px; }
+    .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .wordmark { color: var(--brand); font-weight: 700; font-size: 19px; letter-spacing: -.7px; white-space: nowrap; text-decoration: none; }
+    .wordmark strong { color: var(--ink); }
+    .wordmark span { color: #efb704; }
+    .back-link { text-decoration: none; color: var(--muted); font-size: 13px; }
+    .back-link:hover, .open-video:hover { color: var(--brand); }
+    .intro { display: grid; grid-template-columns: 1fr 300px; gap: 70px; padding: 68px 0 46px; align-items: end; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 1.7px; color: var(--brand); font-weight: 600; font-size: 11px; margin: 0 0 15px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { line-height: 1.22; }
+    h1 { font-family: var(--serif); font-size: clamp(36px, 4.4vw, 58px); font-weight: 500; letter-spacing: -2px; margin-bottom: 22px; }
+    h1 em { font-style: normal; color: var(--brand); }
+    .lead { max-width: 680px; font-size: 16px; line-height: 1.8; color: #51566c; margin-bottom: 0; }
+    .intro-facts { padding-left: 28px; border-left: 1px solid var(--border); }
+    .intro-facts p { display: flex; flex-direction: column; gap: 2px; margin-bottom: 17px; }
+    .intro-facts p:last-child { margin-bottom: 0; }
+    .intro-facts strong { min-width: 66px; font-family: var(--serif); font-size: 29px; font-weight: 500; white-space: nowrap; }
+    .intro-facts span { color: #666b7a; font-size: 12px; line-height: 1.5; }
+    .viewer { display: grid; grid-template-columns: minmax(0, 1fr) 294px; gap: 34px; padding: 36px 0 44px; border-top: 1px solid var(--border); }
+    .video-stage { background: var(--wash); aspect-ratio: 1 / 1; max-width: 760px; border: 1px solid var(--border); border-radius: 12px 0 12px 12px; overflow: hidden; }
+    .video-stage video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--paper); }
+    .player-caption { color: #6c7081; font-size: 12px; padding-top: 10px; max-width: 760px; }
+    .format-detail h2 { font-size: 22px; font-weight: 600; margin-bottom: 10px; }
+    .format-description { color: #51566c; font-size: 14px; }
+    .specs { margin: 20px 0 24px; border-top: 1px solid var(--border); }
+    .specs div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .specs dt { color: #6c7081; }
+    .specs dd { margin: 0; font-weight: 500; text-align: right; }
+    .button-primary, .button-secondary { display: flex; justify-content: center; gap: 8px; padding: 12px 16px; border-radius: 8px 0 8px 8px; font-weight: 600; font-size: 14px; text-decoration: none; margin-bottom: 10px; }
+    .button-primary { background: var(--brand); color: #fff; }
+    .button-primary:hover { background: #a81134; }
+    .button-secondary { border: 1px solid var(--border); background: var(--surface); }
+    .button-secondary:hover { border-color: var(--muted); }
+    .open-video { display: inline-block; margin-top: 6px; font-size: 13px; color: var(--muted); text-decoration: none; }
+    .context { display: grid; grid-template-columns: 245px repeat(3, minmax(0, 1fr)); gap: 34px; padding: 40px 0 64px; border-top: 1px solid var(--border); }
+    .context h2 { font-family: var(--serif); font-weight: 500; font-size: 24px; }
+    .context h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+    .context p { color: #51566c; font-size: 14px; }
+    .site-footer { background: var(--surface); border-top: 1px solid var(--border); padding: 28px 0; }
+    .site-footer p { margin: 6px 0 0; color: #6c7081; font-size: 13px; }
+    @media (max-width: 900px) {
+      .intro, .viewer, .context { grid-template-columns: 1fr; gap: 28px; }
+      .intro { padding-top: 44px; }
+      .intro-facts { padding-left: 0; border-left: 0; }
+    }
+    @media (max-width: 560px) { .header-inner, .container, .site-footer > div { padding-inline: 18px; } }
+  
+    .viewer + .viewer { border-top: 1px dashed var(--border); }
+    .interactive { display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: baseline; padding: 30px 0 34px; border-top: 1px solid var(--border); }
+    .interactive h2 { font-family: var(--serif); font-weight: 500; font-size: 24px; margin: 0; }
+    .interactive p { margin: 0; color: #51566c; font-size: 14px; flex: 1 1 320px; }
+    .interactive .links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .interactive .links a { margin: 0; }
+    .context + .context { padding-top: 0; border-top: 0; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="../" aria-label="Data Bites — úvodní stránka">DataBites<span>.</span><strong>DataTimes</strong><span>.</span>cz</a>
+      <a class="back-link" href="../">← Všechny vizualizace</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="intro">
+      <div>
+        <p class="eyebrow">Obyvatelstvo · demografie · video</p>
+        <h1>Stárnoucí Česko –<br><em>málo dětí, hodně seniorů.</em></h1>
+        <p class="lead">Mapa Česka složená ze šestiúhelníků, z nichž každý představuje 10&nbsp;000 obyvatel. Země se zvětšuje a zmenšuje s počtem lidí od prvního moderního sčítání v roce 1869 po projekci ČSÚ do roku 2100. Je vidět růst do roku 1940, válka a vysídlení Němců po ní. Barvy ukazují věk. Do poloviny 20. století převládají děti, na konci století senioři.</p>
+      </div>
+      <div class="intro-facts" aria-label="Klíčová čísla">
+        <p><strong>12,6 % → 26,6 %</strong><span>obyvatel ve věku 60+ v letech 1950 a 2025</span></p>
+        <p><strong>40,2 %</strong><span>v roce 2100 podle střední varianty projekce ČSÚ</span></p>
+        <p><strong>9,1 → 12,7</strong><span>dětí a seniorů na 10 lidí ve věku 20–59 (2025 → 2100)</span></p>
+      </div>
+    </header>
+
+    <section class="viewer" aria-labelledby="starnouci-cesko-vekove-skupiny-1080-v1.mp4-title">
+      <div>
+        <div class="video-stage">
+          <video controls playsinline preload="metadata" width="1080" height="1080"
+                 poster="https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/poster-vekove-skupiny-v1.png"
+                 aria-label="Animovaná mapa Česka 1869–2100 s izotypem věkových skupin">
+            <source src="https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/starnouci-cesko-vekove-skupiny-1080-v1.mp4" type="video/mp4">
+            Video se nepodařilo přehrát. Použijte odkaz ke stažení.
+          </video>
+        </div>
+        <p class="player-caption">Barvy: oranžová 0–19 let, tyrkysová 20–59 let, karmínová 60 a více let. Tenká linka kolem mapy je Česko v roce 1940, kdy na jeho území žilo nejvíc lidí (11,16&nbsp;mil.).</p>
+      </div>
+      <aside class="format-detail">
+        <p class="eyebrow">Video 1 · věkové skupiny</p>
+        <h2 id="starnouci-cesko-vekove-skupiny-1080-v1.mp4-title">Kolik je dětí, dospělých a seniorů</h2>
+        <p class="format-description">Vpravo nahoře izotyp podle Otty Neuratha: každá postavička je 200&nbsp;000 lidí. Řada seniorů (60+) se od poloviny 20. století prodlužuje, řada dětí a mladých (0–19) se zkracuje. V roce 2100 má být seniorů 2,5krát víc než lidí do 20 let.</p>
+        <dl class="specs">
+          <div><dt>Rozlišení</dt><dd>1080 × 1080</dd></div>
+          <div><dt>Poměr stran</dt><dd>1 : 1</dd></div>
+          <div><dt>Délka</dt><dd>36 sekund</dd></div>
+          <div><dt>Soubor</dt><dd>MP4 · 2,1 MB</dd></div>
+          <div><dt>Zvuk</dt><dd>Bez zvuku</dd></div>
+        </dl>
+        <a class="button-primary" href="https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/starnouci-cesko-vekove-skupiny-1080-v1.mp4" download>Stáhnout video <span aria-hidden="true">↓</span></a>
+        <a class="button-secondary" href="https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/poster-vekove-skupiny-v1.png" download>Stáhnout závěrečný snímek PNG <span aria-hidden="true">↓</span></a>
+        <a class="open-video" href="https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/starnouci-cesko-vekove-skupiny-1080-v1.mp4" target="_blank" rel="noopener">Otevřít video v nové kartě ↗</a>
+      </aside>
+    </section>
+
+    <section class="viewer" aria-labelledby="starnouci-cesko-zavisli-1080-v1.mp4-title">
+      <div>
+        <div class="video-stage">
+          <video controls playsinline preload="metadata" width="1080" height="1080"
+                 poster="https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/poster-zavisli-v1.png"
+                 aria-label="Animovaná mapa Česka 1869–2100 s izotypem dětí a seniorů na 10 dospělých">
+            <source src="https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/starnouci-cesko-zavisli-1080-v1.mp4" type="video/mp4">
+            Video se nepodařilo přehrát. Použijte odkaz ke stažení.
+          </video>
+        </div>
+        <p class="player-caption">Horní řada je vždy 10 postav ve věku 20–59. Dolní řada má přesnou délku: poslední postava je useknutá podle zlomku a ta na předělu dětí a seniorů je dvoubarevná.</p>
+      </div>
+      <aside class="format-detail">
+        <p class="eyebrow">Video 2 · závislí na pracujících</p>
+        <h2 id="starnouci-cesko-zavisli-1080-v1.mp4-title">Kolik dětí a seniorů připadá na 10 dospělých</h2>
+        <p class="format-description">Stejná mapa, ale izotyp ukazuje, kolik lidí do 20 a nad 60 let připadá na deset lidí ve věku 20–59. Na začátku je to 9,5, převážně děti. Kolem roku 2003 klesne na 7,0 a do roku 2100 vystoupá na 12,7, z toho 9,1 seniorů.</p>
+        <dl class="specs">
+          <div><dt>Rozlišení</dt><dd>1080 × 1080</dd></div>
+          <div><dt>Poměr stran</dt><dd>1 : 1</dd></div>
+          <div><dt>Délka</dt><dd>36 sekund</dd></div>
+          <div><dt>Soubor</dt><dd>MP4 · 2,0 MB</dd></div>
+          <div><dt>Zvuk</dt><dd>Bez zvuku</dd></div>
+        </dl>
+        <a class="button-primary" href="https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/starnouci-cesko-zavisli-1080-v1.mp4" download>Stáhnout video <span aria-hidden="true">↓</span></a>
+        <a class="button-secondary" href="https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/poster-zavisli-v1.png" download>Stáhnout závěrečný snímek PNG <span aria-hidden="true">↓</span></a>
+        <a class="open-video" href="https://media.datatimes.org/databites-dtcz/2026-starnouci-cesko/starnouci-cesko-zavisli-1080-v1.mp4" target="_blank" rel="noopener">Otevřít video v nové kartě ↗</a>
+      </aside>
+    </section>
+
+    <section class="interactive" aria-labelledby="interactive-heading">
+      <h2 id="interactive-heading">Interaktivní verze</h2>
+      <p>Posuvníkem si nastavíte libovolný rok mezi lety 1869 a 2100. Mapa se vykresluje přímo v prohlížeči ze stejných dat jako videa.</p>
+      <div class="links">
+        <a class="button-secondary" href="renderer/?ui=1" target="_blank" rel="noopener">Věkové skupiny ↗</a>
+        <a class="button-secondary" href="renderer/?ui=1&amp;legend=dependency" target="_blank" rel="noopener">Děti a senioři na 10 dospělých ↗</a>
+      </div>
+    </section>
+
+    <section class="context" aria-labelledby="context-heading">
+      <div><p class="eyebrow">Jak číst mapu</p><h2 id="context-heading">Obrys podle počtu lidí</h2></div>
+      <div><h3>Jeden šestiúhelník, 10&nbsp;000 lidí</h3><p>Velikost šestiúhelníku je pořád stejná, mění se jejich počet. Obrys Česka se proto zvětšuje a zmenšuje kolem svého středu. Šestiúhelníky přibývají a ubývají na okrajích. Barvy jsou rozmístěny náhodně, ale jejich počty přesně odpovídají počtu lidí v jednotlivých věkových skupinách.</p></div>
+      <div><h3>Data</h3><p>Počty obyvatel jsou ve všech letech údaje ČSÚ: sčítání 1869, roční odhady 1870–1919 a střední stavy 1920–2025 z <a href="https://csu.gov.cz/produkty/demograficka-prirucka-2025" target="_blank" rel="noopener">Demografické příručky 2025</a>. Pro roky 2026–2100 je použita střední varianta <a href="https://csu.gov.cz/produkty/projekce-obyvatelstva-ceske-republiky-2023-2100" target="_blank" rel="noopener">Projekce obyvatelstva ČR 2023–2100</a>. Výpočet <a href="data/population_age_cz.csv">ke stažení (CSV)</a>.</p></div>
+      <div><h3>Co je odhad</h3><p>Pro roky před 1920 ČSÚ věkové složení nezveřejňuje. Proto je mezi sčítáním 1857 a rokem 1920 dopočítané lineárně a v grafu je ztlumené. V letech 1945–1946 ČSÚ uvádí věk jen u obyvatel bez Němců. Zbylým 2,8, resp. 1,4 milionu jsme přiřadili věkovou strukturu z roku 1937. Roky 1938–1944 jsou dopočítané.</p></div>
+    </section>
+    <section class="context">
+      <div><p class="eyebrow">Poznámky</p></div>
+      <div><h3>Vrchol v roce 1940</h3><p>Nejvíc lidí žilo na dnešním území Česka v roce 1940 (11,16&nbsp;mil., včetně Němců). Mezi polovinou let 1945 a 1947 počet klesl z 10,69 na 8,77&nbsp;mil. Hodnoty z roku 1940 nedosáhne Česko ani v roce 2025 (10,89&nbsp;mil.).</p></div>
+      <div><h3>Skok mezi lety 2025 a 2026</h3><p>Projekce z roku 2023 počítala s odchodem části uprchlíků z Ukrajiny, a proto začíná o 29&nbsp;tisíc lidí níž, než kolik jich v Česku v roce 2025 skutečně žilo.</p></div>
+      <div><h3>Inspirace</h3><p>Podle animace <em>Mapa Polski skalowana liczbą ludności</em> Łukasze Kozłowského (@LKKozlowski). Izotyp vychází z obrazové statistiky Otty Neuratha. Kód a data jsou v <a href="https://github.com/michalskop/data-bites/tree/main/2026-starnouci-cesko" target="_blank" rel="noopener">repozitáři</a>.</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div><a class="wordmark" href="../">DataBites<span>.</span><strong>DataTimes</strong><span>.</span>cz</a><p>Kateřina Mahdalová &amp; Michal Škop · <a href="https://datatimes.cz" target="_blank" rel="noopener">DataTimes.cz ↗</a></p></div></footer>
+</body>
+</html>
