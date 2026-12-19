@@ -1,7 +1,7 @@
 // Counting of the 2025 Chamber election, one dot per precinct, 16:9 slide. Params: mode=size|ano|speed, pct=5 (share of valid votes counted) or t=minutes after 14:00
 (async () => {
   const P = new URLSearchParams(location.search), MODE = P.get("mode") || "size", PCT = +(P.get("pct") || 5);
-  const DT = { page: "#fdfbf7", card: "#f8f6f0", border: "#e8e8dc", ink: "#101432", text: "#333333", head: "#1a1a1a", navy: "#6267a3", midnight: "#272a59", teal: "#0e839e", orange: "#f76800", crimson: "#de1743", indigo: "#4a51ab" };
+  const DT = { page: "#fdfbf7", card: "#f8f6f0", border: "#e8e8dc", ink: "#101432", text: "#333333", head: "#1a1a1a", navy: "#6267a3", midnight: "#272a59", teal: "#0e839e", orange: "#f76800", crimson: "#de1743", indigo: "#4a51ab", ano: "#272a59", anoLight: "#5fcce6", other: "#bcbcb0" };   // ANO = barva strany na webu (brandRoyalBlue.8), světle modrá = brandTeal.3
   const SANS = '"IBM Plex Sans"', SERIF = '"IBM Plex Serif"', COND = '"Roboto Condensed"';
   const W = 1920, H = 1080, L = 1170, R = 1872;
   const cv = document.getElementById("c"); cv.width = W; cv.height = H; const ctx = cv.getContext("2d");
@@ -21,16 +21,16 @@
   if (P.has("t")) tInit = +P.get("t");
   function render(tcut, popMin = 0) {
   const SPEED = MODE === "speed";
-  const scale = [[0, [255, 214, 10]], [45, [247, 104, 0]], [90, [222, 23, 67]], [150, [74, 81, 171]], [300, [39, 42, 89]]];   // minutes after 14:00 -> colour
+  const scale = [[0, [222, 23, 67]], [55, [222, 23, 67]], [80, [247, 104, 0]], [115, [239, 183, 4]], [165, [14, 131, 158]], [300, [16, 20, 50]]];   // červená = sečteno nejdřív (barva titulku), ink blue = nejpozději   // minutes after 14:00 -> colour
   const colAt = (m) => { for (let k = 1; k < scale.length; k++) if (m <= scale[k][0] || k === scale.length - 1) { const [m0, c0] = scale[k - 1], [m1, c1] = scale[k], f = Math.max(0, Math.min(1, (m - m0) / (m1 - m0))); return `rgb(${c0.map((v, j) => Math.round(v + (c1[j] - v) * f)).join(",")})`; } };
   let cumNow = 0; for (let i = 0; i < N; i++) if (D.t[i] <= tcut) cumNow = Math.max(cumNow, D.cum[i]);
   const pctNow = Math.round(cumNow * 100);
 
   const G = SPEED ? { key: D.size, order: [1, 0, 2], colors: [DT.teal, "#8f95cf", DT.crimson], pick: [], ta: "Jak rychle", tb: " se sčítalo", sub: "Každá tečka je jeden volební okrsek, barva ukazuje čas jeho sečtení.", rows: [] }
-  : MODE === "size" ? { key: D.size, order: [1, 0, 2], colors: [DT.teal, "#8f95cf", DT.crimson], pick: [0, 2], legend: ["20 % nejmenších obcí", "Praha"], other: "ostatní obce",
-    ta: "Malé obce", tb: " se sečetly dřív než Praha", sub: "Každá tečka je jeden volební okrsek. Barevně ty, které jsou už sečtené.",
+  : MODE === "size" ? { key: D.size, order: [1, 0, 2], colors: [DT.crimson, "#8f95cf", DT.teal], pick: [0, 2], legend: ["20 % nejmenších obcí", "Praha"], other: "ostatní obce",
+    ta: "Malé obce", tb: " sečteny dřív než Praha", sub: "Každá tečka je jeden volební okrsek. Barevně ty, které jsou už sečtené.",
     rows: [[0, "20 % nejmenších obcí", `obce do ${Math.floor(D.q20)} voličů`], [2, "Praha", "všechny pražské okrsky"]] }
-  : { key: D.ano, order: [1, 0, 2], colors: [DT.midnight, "#9aa0d0", DT.orange], pick: [2, 0], legend: ["nejvíc ANO (10 % okrsků)", "nejméně ANO (10 % okrsků)"], other: "ostatní okrsky",
+  : { key: D.ano, order: [1, 0, 2], colors: [DT.anoLight, DT.other, DT.ano], pick: [2, 0], legend: ["nejvíc ANO (10 % okrsků)", "nejméně ANO (10 % okrsků)"], other: "ostatní okrsky",
     ta: "Okrsky s ANO", tb: " se sčítaly dřív", sub: "Každá tečka je jeden volební okrsek. Barevně ty, které jsou už sečtené.",
     rows: [[2, "10 % okrsků s nejvíc ANO", "podle konečného výsledku"], [0, "10 % okrsků s nejméně ANO", "podle konečného výsledku"]] };
   const stat = (g) => { let n = 0, c = 0; for (let i = 0; i < N; i++) if (G.key[i] === g) { n++; if (D.t[i] <= tcut) c++; } return { n, c, f: c / n }; };
@@ -105,8 +105,8 @@
     text("PODÍL SEČTENÝCH OKRSKŮ", L, 282, `600 19px ${COND}`, DT.text, "left", "middle", 1.6);
     const curve = (sel, col, lw) => { const idx = []; for (let i = 0; i < N; i++) if (sel(i)) idx.push(i); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(X(0), y1); let c = 0;
       idx.forEach((i, k) => { if (D.t[i] <= tcut) { c = k + 1; ctx.lineTo(X(D.t[i]), y1 - c / idx.length * (y1 - y0)); } }); ctx.lineTo(X(tcut), y1 - c / idx.length * (y1 - y0)); ctx.stroke(); };
-    curve((i) => D.size[i] === 1, "#8f95cf", 3); curve((i) => D.size[i] === 0, DT.teal, 4); curve((i) => D.size[i] === 2, DT.crimson, 4);
-    let lx3 = L + 300; [[DT.teal, "20 % nejmenších obcí"], [DT.crimson, "Praha"], ["#8f95cf", "ostatní"]].forEach(([c, l]) => { ctx.fillStyle = c; rrect(lx3, 273, lx3 + 16, 289, 4); ctx.fill(); text(l, lx3 + 24, 281, `400 20px ${COND}`, DT.text); lx3 += 40 + width(l, `400 20px ${COND}`) + 14; });
+    curve((i) => D.size[i] === 1, "#8f95cf", 3); curve((i) => D.size[i] === 0, DT.crimson, 4); curve((i) => D.size[i] === 2, DT.teal, 4);
+    let lx3 = L + 300; [[DT.crimson, "20 % nejmenších obcí"], [DT.teal, "Praha"], ["#8f95cf", "ostatní"]].forEach(([c, l]) => { ctx.fillStyle = c; rrect(lx3, 273, lx3 + 16, 289, 4); ctx.fill(); text(l, lx3 + 24, 281, `400 20px ${COND}`, DT.text); lx3 += 40 + width(l, `400 20px ${COND}`) + 14; });
     ctx.strokeStyle = DT.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(tcut), y0); ctx.lineTo(X(tcut), y1); ctx.stroke();
   } else {
     const rows = G.rows.map(([g, lab, sub]) => ({ ...stat(g), lab, sub, col: G.colors[g] })).concat([{ n: N, c: allC, f: allC / N, lab: "všechny okrsky", sub: "celá ČR bez zahraničí", col: "#9a9a8c" }]);
@@ -136,12 +136,12 @@
       if (cvv >= 1500) cumPts.push([m, ca / cvv]); if (wv >= 1500) winPts.push([m, Math.max(lo + .004, wa_ / wv)]);
     }
     const line = (pts, col, lw) => { if (pts.length < 2) return; ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.lineJoin = "round"; ctx.beginPath(); pts.forEach(([m, v], k) => (k ? ctx.lineTo(X(m), Y(v)) : ctx.moveTo(X(m), Y(v)))); ctx.stroke(); };
-    line(winPts, DT.midnight, 2.5); line(cumPts, DT.orange, 5);
+    line(winPts, DT.anoLight, 2.5); line(cumPts, DT.ano, 5);
     const end = (pts, col, lab, dy) => { if (!pts.length) return; const [m, v] = pts[pts.length - 1]; ctx.fillStyle = col; ctx.beginPath(); ctx.arc(X(m), Y(v), 6.5, 0, 6.2832); ctx.fill(); ctx.strokeStyle = DT.card; ctx.lineWidth = 2.5; ctx.stroke();
       text(lab, Math.min(X(m) + 14, x1 - 150), Math.min(Y(v) + dy, y1 - 12), `700 24px ${COND}`, col, "left"); };
-    end(cumPts, DT.orange, pc1(cumPts.length ? cumPts[cumPts.length - 1][1] : 0), -20);
-    end(winPts, DT.midnight, pc1(winPts.length ? winPts[winPts.length - 1][1] : 0), 22);
-    let lgx = L + 54; [[DT.orange, 5, "výsledek dosud sečtených okrsků"], [DT.midnight, 2.5, "nejnověji sečtené okrsky"]].forEach(([c, w_, l]) => { ctx.strokeStyle = c; ctx.lineWidth = w_; ctx.beginPath(); ctx.moveTo(lgx, 620); ctx.lineTo(lgx + 30, 620); ctx.stroke(); text(l, lgx + 40, 620, `400 20px ${COND}`, DT.text); lgx += 60 + width(l, `400 20px ${COND}`) + 16; });
+    end(cumPts, DT.ano, pc1(cumPts.length ? cumPts[cumPts.length - 1][1] : 0), -20);
+    end(winPts, DT.anoLight, pc1(winPts.length ? winPts[winPts.length - 1][1] : 0), 22);
+    let lgx = L + 54; [[DT.ano, 5, "výsledek dosud sečtených okrsků"], [DT.anoLight, 2.5, "nejnověji sečtené okrsky"]].forEach(([c, w_, l]) => { ctx.strokeStyle = c; ctx.lineWidth = w_; ctx.beginPath(); ctx.moveTo(lgx, 620); ctx.lineTo(lgx + 30, 620); ctx.stroke(); text(l, lgx + 40, 620, `400 20px ${COND}`, DT.text); lgx += 60 + width(l, `400 20px ${COND}`) + 16; });
     ctx.strokeStyle = DT.ink; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(tcut), y0); ctx.lineTo(X(tcut), y1); ctx.stroke();
   }
 
